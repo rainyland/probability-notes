@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第六章 数理统计基本概念 - 核心复习提纲</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 3px solid #8e44ad;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #8e44ad;
+            border-left: 5px solid #8e44ad;
+            padding-left: 10px;
+            margin-top: 30px;
+            background-color: #f4ecf7;
+        }
+        h3 {
+            color: #d35400;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-size: 1.15em;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .formula-box {
+            background-color: #f1f5f8;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            text-align: center;
+            margin: 15px 0;
+            color: #c0392b;
+            font-family: 'Times New Roman', Times, serif;
+            border-left: 4px solid #3498db;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #8e44ad;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .tip {
+            background-color: #fcf8e3;
+            border-left: 5px solid #f0ad4e;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .danger {
+            background-color: #f2dede;
+            border-left: 5px solid #d9534f;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>第六章 数理统计基本概念 · 核心复习提纲</h1>
+
+    <div class="card">
+        <h2>📌 核心逻辑：统计推断的基础</h2>
+        <p>第六章是整个统计推断（七八章）的<strong>武器制造厂</strong>。我们通过样本去研究总体，核心工具就是“统计量”及其分布。</p>
+    </div>
+
+    <!-- 第一节 -->
+    <div class="card">
+        <h2>1. 样本与统计量</h2>
+        
+        <h3>① 简单随机样本</h3>
+        <p><strong>要求：</strong>具备<strong>代表性</strong>（同分布）和<strong>独立性</strong>（互不影响）。合起来就是：<strong>独立同分布</strong>。</p>
+
+        <h3>② 统计量</h3>
+        <div class="danger">
+            <strong>死规矩：</strong>统计量是样本的函数，<strong>绝对不能包含任何未知参数！</strong>（比如样本里带了未知的 μ 或 σ²，它就不是统计量）。
+        </div>
+
+        <h3>③ 最核心的两个统计量</h3>
+        <ul>
+            <li><strong>样本均值：</strong><span class="math">X̄ = (X<sub>1</sub> + X<sub>2</sub> + ... + X<sub>n</sub>) / n</span></li>
+            <li><strong>样本方差：</strong><span class="math">S<sup>2</sup> = Σ(X<sub>i</sub> - X̄)<sup>2</sup> / (n - 1)</span></li>
+        </ul>
+        <div class="tip">
+            <strong>避坑：</strong>样本方差 <span class="math">S<sup>2</sup></span> 的分母是 <strong>n - 1</strong>，不是 n！除以 n-1 是为了保证它是总体方差的无偏估计。
+        </div>
+    </div>
+
+    <!-- 第二节 -->
+    <div class="card">
+        <h2>2. 三大抽样分布（必考识记）</h2>
+        <p>它们是怎么被“捏”出来的？全靠标准正态分布 <span class="math">N(0,1)</span>。</p>
+
+        <h3>① 卡方分布 (χ²)</h3>
+        <p><strong>定义：</strong>n 个相互独立的标准正态分布的<strong>平方和</strong>。</p>
+        <div class="formula-box">
+            χ² = X<sub>1</sub><sup>2</sup> + X<sub>2</sub><sup>2</sup> + ... + X<sub>n</sub><sup>2</sup> ~ χ²(n)
+        </div>
+        <p><em>特征：几个平方相加，自由度就是几。</em></p>
+
+        <h3>② t 分布</h3>
+        <p><strong>定义：</strong>一个标准正态，除以“卡方除以自由度”的平方根。</p>
+        <div class="formula-box">
+            T = X / √(Y/n) ~ t(n)
+        </div>
+        <p><em>特征：分子是 N(0,1)，分母是 √(χ²(n)/n)。图形和标准正态极像，但尾巴略胖。</em></p>
+
+        <h3>③ F 分布</h3>
+        <p><strong>定义：</strong>两个卡方分布各自除以自己的自由度后，相除。</p>
+        <div class="formula-box">
+            F = (U/n<sub>1</sub>) / (V/n<sub>2</sub>) ~ F(n<sub>1</sub>, n<sub>2</sub>)
+        </div>
+        <p><em>特征：有两个自由度，分子叫第一自由度，分母叫第二自由度。</em></p>
+    </div>
+
+    <!-- 第三节 -->
+    <div class="card">
+        <h2>3. 正态总体的抽样分布（七八章的根基）</h2>
+        <p>假设总体 <span class="math">X ~ N(μ, σ<sup>2</sup>)</span>，样本容量为 n。</p>
+
+        <table>
+            <tr>
+                <th>考察对象</th>
+                <th>已知条件</th>
+                <th>构造的统计量</th>
+                <th>服从分布</th>
+            </tr>
+            <tr>
+                <td>样本均值 X̄</td>
+                <td>标准化</td>
+                <td><span class="math">(X̄ - μ) / (σ/√n)</span></td>
+                <td><strong>N(0, 1)</strong></td>
+            </tr>
+            <tr>
+                <td>样本均值 X̄</td>
+                <td>σ 未知，用 S 代替</td>
+                <td><span class="math">(X̄ - μ) / (S/√n)</span></td>
+                <td><strong>t(n - 1)</strong></td>
+            </tr>
+            <tr>
+                <td>样本方差 S²</td>
+                <td>μ 未知</td>
+                <td><span class="math">(n - 1)S<sup>2</sup> / σ<sup>2</sup></span></td>
+                <td><strong>χ²(n - 1)</strong></td>
+            </tr>
+        </table>
+
+        <div class="danger">
+            <strong>最重要的对比（Z 和 t 的区别）：</strong><br>
+            总体方差 σ² <strong>已知</strong>，分母用 σ，服从 <strong>N(0,1) (Z 检验)</strong>。<br>
+            总体方差 σ² <strong>未知</strong>，分母用 S，服从 <strong>t(n-1) (t 检验)</strong>。
+        </div>
+    </div>
+
+    <!-- 第四节 -->
+    <div class="card">
+        <h2>4. 分位数（临界值）</h2>
+        <p>假设整个分布面积为 1，给定一个小概率 α（如 0.05）。</p>
+        <ul>
+            <li><strong>上侧分位数：</strong>在分布右侧切一刀，使得<strong>右侧尾巴面积等于 α</strong>。记作 <span class="math">z<sub>α</sub></span>、<span class="math">t<sub>α</sub></span>、<span class="math">χ²<sub>α</sub></span>。</li>
+            <li><strong>常考数据：</strong><span class="math">z<sub>0.05</sub> = 1.645</span>（单侧），<span class="math">z<sub>0.025</sub> = 1.96</span>（双侧）。</li>
+        </ul>
+    </div>
+
+    <div class="card" style="background-color: #e8f8f5; border-left: 5px solid #1abc9c;">
+        <h2>💡 一句话通关口诀</h2>
+        <p><strong>样本要求独立同分布，统计量里无未知数。</strong></p>
+        <p><strong>方差分母 n-1，为了无偏记心里。</strong></p>
+        <p><strong>平方和是卡方，正态除卡方变 t，两个卡方相除变 F。</strong></p>
+        <p><strong>σ 已知用 Z 算，σ 未知换 S，t 分布减 1 自由度。</strong></p>
+        <p><strong>分位看尾巴，尾巴是 α，下标就是 α。</strong></p>
+    </div>
+
+</body>
+</html>

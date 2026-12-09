@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第八章 假设检验 - 核心复习提纲</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 3px solid #8e44ad;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #8e44ad;
+            border-left: 5px solid #8e44ad;
+            padding-left: 10px;
+            margin-top: 30px;
+            background-color: #f4ecf7;
+        }
+        h3 {
+            color: #d35400;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-size: 1.15em;
+            font-weight: bold;
+            color: #2980b9;
+        }
+        .formula-box {
+            background-color: #f1f5f9;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            text-align: center;
+            margin: 15px 0;
+            color: #c0392b;
+            font-family: 'Times New Roman', Times, serif;
+            border-left: 4px solid #8e44ad;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #8e44ad;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .tip {
+            background-color: #fcf8e3;
+            border-left: 5px solid #f0ad4e;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .danger {
+            background-color: #f2dede;
+            border-left: 5px solid #d9534f;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .step-box {
+            background-color: #e8f8f5;
+            border: 1px dashed #1abc9c;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>第八章 假设检验 · 核心复习提纲</h1>
+
+    <div class="card">
+        <h2>📌 核心逻辑：法庭审判（无罪推定）</h2>
+        <p><strong>H₀（原假设）</strong>：默认状态（无罪），不想被轻易推翻。<br>
+           <strong>H₁（备择假设）</strong>：怀疑状态（有罪），你想找证据证明的。</p>
+        <div class="tip">
+            <strong>写假设口诀：</strong>厂家宣称/标准规定放 H₀（带等号），你想打假的方向放 H₁。
+        </div>
+    </div>
+
+    <!-- 第一节：五步法 -->
+    <div class="card">
+        <h2>1. 检验的 5 步法（大题模板）</h2>
+        <ol>
+            <li><strong>提假设</strong>：写出 H₀ 和 H₁。</li>
+            <li><strong>选武器</strong>：根据条件选 Z、t 或卡方。</li>
+            <li><strong>造尺子</strong>：代入样本值，算出统计量的实测值。</li>
+            <li><strong>划线</strong>：根据 α 和单/双侧，查出临界值，确定拒绝域。</li>
+            <li><strong>作结论</strong>：实测值落入拒绝域 → 拒绝 H₀；否则 → 不能拒绝 H₀（别写“接受 H₀”）。</li>
+        </ol>
+    </div>
+
+    <!-- 第二节：武器库 -->
+    <div class="card">
+        <h2>2. 均值检验的武器库（重点）</h2>
+        <table>
+            <tr>
+                <th>已知条件</th>
+                <th>统计量公式</th>
+                <th>服从分布</th>
+                <th>查表</th>
+            </tr>
+            <tr>
+                <td>总体方差 <strong>σ² 已知</strong></td>
+                <td><span class="math">Z = (X̄ - μ<sub>0</sub>) / (σ/√n)</span></td>
+                <td><strong>N(0, 1)</strong></td>
+                <td>查 z 表</td>
+            </tr>
+            <tr>
+                <td>总体方差 <strong>σ² 未知</strong></td>
+                <td><span class="math">t = (X̄ - μ<sub>0</sub>) / (S/√n)</span></td>
+                <td><strong>t(n - 1)</strong></td>
+                <td>查 t 表</td>
+            </tr>
+        </table>
+        <div class="danger">
+            <strong>死规矩：</strong>只要 σ 未知（题目只给了样本标准差 S），就绝对不能用 Z 检验，必须用 t 检验。
+        </div>
+    </div>
+
+    <!-- 第三节：单双侧与拒绝域 -->
+    <div class="card">
+        <h2>3. 单侧与双侧（看 H₁ 的方向）</h2>
+        <ul>
+            <li><strong>双侧检验：</strong> H₁ 是 <span class="math">μ ≠ μ<sub>0</sub></span>。拒绝域分两边，各占 α/2。判决标准：<span class="math">|实测值| > 临界值</span>。</li>
+            <li><strong>左侧检验：</strong> H₁ 是 <span class="math">μ < μ<sub>0</sub></span>。拒绝域在左边，占 α。判决标准：<span class="math">实测值 < -临界值</span>。</li>
+            <li><strong>右侧检验：</strong> H₁ 是 <span class="math">μ > μ<sub>0</sub></span>。拒绝域在右边，占 α。判决标准：<span class="math">实测值 > 临界值</span>。</li>
+        </ul>
+        <div class="tip">
+            <strong>易错提醒：</strong>单侧检验查表直接用 α（如 z<sub>0.05</sub> = 1.645）；双侧检验查表用 α/2（如 z<sub>0.025</sub> = 1.96）。
+        </div>
+    </div>
+
+    <!-- 第四节：两类错误 -->
+    <div class="card">
+        <h2>4. 两类错误</h2>
+        <ul>
+            <li><strong>第一类错误（弃真）：</strong> H₀ 为真，却拒绝了。概率恰好是 <strong>α</strong>（冤枉好人）。</li>
+            <li><strong>第二类错误（取伪）：</strong> H₀ 为假，却没拒绝。概率是 <strong>β</strong>（放走坏人）。</li>
+        </ul>
+        <p>样本量固定时，α 减小，β 必然增大。想同时减小，只能<strong>增大样本容量 n</strong>。</p>
+    </div>
+
+    <!-- 新增：实战例题（已完全去除LaTeX代码，纯HTML） -->
+    <div class="card">
+        <h2>5. 实战例题解析（满分答题模板）</h2>
+        
+        <h3>例 1：Z 检验（总体方差已知）</h3>
+        <p><strong>题目：</strong>铁水含碳量服从 N(4.55, 0.108²)，抽 5 炉测得均值 X̄ = 4.364。问总体均值是否有显著变化？（α = 0.05）</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            <strong>1. 提出假设：</strong> <br>
+            H₀: μ = 4.55 （无显著变化）<br>
+            H₁: μ ≠ 4.55 （有显著变化）<br><br>
+            <strong>2. 计算统计量：</strong><br>
+            由于总体方差已知，采用 Z 检验：<br>
+            <span class="math">Z = (4.364 - 4.55) / (0.108 / √5) ≈ -3.85</span><br><br>
+            <strong>3. 查表与判决：</strong><br>
+            α = 0.05（双侧），查表得 z<sub>0.025</sub> = 1.96。<br>
+            因为 |Z| = 3.85 > 1.96，落入拒绝域。<br><br>
+            <strong>4. 结论：</strong>拒绝 H₀，认为铁水平均含碳量发生了显著变化。
+        </div>
+
+        <h3 style="margin-top: 30px;">例 2：t 检验（总体方差未知）</h3>
+        <p><strong>题目：</strong>抽取 20 个矩形，宽长比均值 X̄ = 0.6605，样本标准差 S = 0.0925。检验其均值是否为 0.618？（α = 0.05）</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            <strong>1. 提出假设：</strong> <br>
+            H₀: μ = 0.618<br>
+            H₁: μ ≠ 0.618<br><br>
+            <strong>2. 计算统计量：</strong><br>
+            由于总体方差未知，采用 t 检验（自由度 n-1=19）：<br>
+            <span class="math">t = (0.6605 - 0.618) / (0.0925 / √20) ≈ 2.05</span><br><br>
+            <strong>3. 查表与判决：</strong><br>
+            α = 0.05（双侧），查表得 t<sub>0.025</sub>(19) = 2.093。<br>
+            因为 |t| = 2.05 < 2.093，<strong>未</strong>落入拒绝域。<br><br>
+            <strong>4. 结论：</strong><strong>不能拒绝</strong> H₀，认为比值符合黄金比例。
+        </div>
+    </div>
+
+    <div class="card" style="background-color: #e8f8f5; border-left: 5px solid #1abc9c;">
+        <h2>💡 一句话通关口诀</h2>
+        <p><strong>厂家的话当原假设，你想打假放备择。</strong></p>
+        <p><strong>差值除以波动尺，算出统计量数值。</strong></p>
+        <p><strong>方差已知用 Z 算，方差未知换 t 值。</strong></p>
+        <p><strong>双侧各切二分之，单侧全切看方向。</strong></p>
+        <p><strong>落入拒绝就否定，否则只能留待查。</strong></p>
+    </div>
+
+</body>
+</html>

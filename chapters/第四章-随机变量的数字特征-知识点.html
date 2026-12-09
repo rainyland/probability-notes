@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第四章 随机变量的数字特征 - 核心复习提纲</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 3px solid #16a085;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #16a085;
+            border-left: 5px solid #16a085;
+            padding-left: 10px;
+            margin-top: 30px;
+            background-color: #e8f8f5;
+        }
+        h3 {
+            color: #d35400;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-size: 1.15em;
+            font-weight: bold;
+            color: #c0392b;
+        }
+        .formula-box {
+            background-color: #f1f5f8;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            text-align: center;
+            margin: 15px 0;
+            color: #c0392b;
+            font-family: 'Times New Roman', Times, serif;
+            border-left: 4px solid #16a085;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #16a085;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .tip {
+            background-color: #fcf8e3;
+            border-left: 5px solid #f0ad4e;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .danger {
+            background-color: #f2dede;
+            border-left: 5px solid #d9534f;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>第四章 随机变量的数字特征 · 核心复习提纲</h1>
+
+    <div class="card">
+        <h2>📌 核心逻辑：用数字概括随机变量</h2>
+        <p>分布函数太繁琐，实际生活中我们只关心两个指标：<strong>平均水平（期望）</strong> 和 <strong>波动大小（方差）</strong>。如果是两个变量，就多关注一个 <strong>联动关系（协方差）</strong>。</p>
+    </div>
+
+    <!-- 第一节：期望 -->
+    <div class="card">
+        <h2>1. 数学期望 E(X)（平均水平）</h2>
+        <p>本质就是“加权平均数”。</p>
+        <div class="tip">
+            <strong>四条黄金性质（必考）：</strong><br>
+            1. <span class="math">E(C) = C</span> （常数无随机性）<br>
+            2. <span class="math">E(CX) = C · E(X)</span> （常数直接提出来）<br>
+            3. <span class="math">E(X + Y) = E(X) + E(Y)</span> （<strong>无条件成立！</strong>不管独不独立都能拆）<br>
+            4. 若 X、Y 独立：<span class="math">E(XY) = E(X) · E(Y)</span> （<strong>必须独立</strong>才能乘开）
+        </div>
+        <p><strong>常用分布期望：</strong>二项分布 <span class="math">E = np</span>；泊松分布 <span class="math">E = λ</span>；均匀分布 <span class="math">E = (a+b)/2</span>；指数分布 <span class="math">E = 1/λ</span>。</p>
+    </div>
+
+    <!-- 第二节：方差 -->
+    <div class="card">
+        <h2>2. 方差 D(X)（波动大小）</h2>
+        <div class="formula-box">
+            核心计算公式：D(X) = E(X<sup>2</sup>) - [E(X)]<sup>2</sup>
+        </div>
+        <div class="danger">
+            <strong>方差性质（极易错）：</strong><br>
+            1. <span class="math">D(C) = 0</span>。<br>
+            2. <span class="math">D(CX) = C<sup>2</sup> · D(X)</span> （<strong>常数提出来要平方！不是乘 C！</strong>）<br>
+            3. 若 X、Y 独立：<span class="math">D(X ± Y) = D(X) + D(Y)</span> （<strong>独立时，不管加减，方差都相加！</strong>）
+        </div>
+        <p><strong>常用分布方差：</strong>二项分布 <span class="math">D = np(1-p)</span>；泊松分布 <span class="math">D = λ</span>；均匀分布 <span class="math">D = (b-a)<sup>2</sup>/12</span>；指数分布 <span class="math">D = 1/λ<sup>2</sup></span>；正态分布 <span class="math">D = σ<sup>2</sup></span>。</p>
+    </div>
+
+    <!-- 第三节：协方差与相关系数 -->
+    <div class="card">
+        <h2>3. 协方差与相关系数（双变量联动）</h2>
+        
+        <h3>① 协方差 Cov(X,Y)</h3>
+        <p>衡量两个变量同向或反向变化。</p>
+        <div class="formula-box">
+            Cov(X,Y) = E(XY) - E(X)E(Y)
+        </div>
+        <p><strong>万能公式：</strong><span class="math">D(X ± Y) = D(X) + D(Y) ± 2Cov(X,Y)</span></p>
+
+        <h3>② 相关系数 ρ</h3>
+        <p>除去量纲影响的协方差。公式：<span class="math">ρ = Cov(X,Y) / √(DX·DY)</span>。</p>
+        <p>范围永远是 <span class="math">[-1, 1]</span>。</p>
+
+        <div class="danger">
+            <strong>【生死攸关的结论】独立与不相关：</strong><br>
+            - <strong>独立 ⇒ 不相关（ρ=0，且 Cov=0）</strong>。<br>
+            - <strong>不相关（ρ=0） ⇏ 独立</strong>（可能存在非线性关系，比如圆弧分布）。<br>
+            - <strong>特例：</strong>只有二维正态分布，才有 <strong>独立 ⇔ 不相关</strong>。<br>
+            - <strong>重要推论：</strong>只要 <span class="math">Cov(X,Y) = 0</span>，那么 <span class="math">D(X±Y) = D(X) + D(Y)</span> 就<strong>必然成立</strong>（不需要独立）。
+        </div>
+    </div>
+
+    <div class="card" style="background-color: #e8f8f5; border-left: 5px solid #1abc9c;">
+        <h2>💡 一句话通关口诀</h2>
+        <p><strong>期望常数直接提，和期望无条件拆。</strong></p>
+        <p><strong>方差常数提出来要平方，独立相加不问加减。</strong></p>
+        <p><strong>求协方差套公式，E(XY) 减两项。</strong></p>
+        <p><strong>独立必不相关，不相关未必独立（除非正态）。</strong></p>
+    </div>
+
+</body>
+</html>

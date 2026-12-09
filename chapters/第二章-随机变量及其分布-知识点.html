@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第二章 随机变量及其分布 - 核心复习提纲</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 3px solid #27ae60;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #27ae60;
+            border-left: 5px solid #27ae60;
+            padding-left: 10px;
+            margin-top: 30px;
+            background-color: #e9f7ef;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .math {
+            font-family: 'Times New Roman', Times, serif;
+            font-style: italic;
+            font-size: 1.15em;
+            font-weight: bold;
+            color: #c0392b;
+        }
+        .formula-box {
+            background-color: #f1f5f8;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 1.2em;
+            text-align: center;
+            margin: 15px 0;
+            color: #c0392b;
+            font-family: 'Times New Roman', Times, serif;
+            border-left: 4px solid #27ae60;
+        }
+        .tip {
+            background-color: #fcf8e3;
+            border-left: 5px solid #f0ad4e;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .danger {
+            background-color: #f2dede;
+            border-left: 5px solid #d9534f;
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>第二章 随机变量及其分布 · 核心复习提纲</h1>
+
+    <div class="card">
+        <h2>📌 核心逻辑：把随机事件变成数字</h2>
+        <p>将结果映射为实数值（随机变量），研究它取各个值的概率规律。</p>
+    </div>
+
+    <!-- 第一节：连续型 -->
+    <div class="card">
+        <h2>1. 连续型随机变量（积分与导数）</h2>
+        <ul>
+            <li><strong>概率密度 f(x)：</strong>描述概率的密集程度。面积代表概率。</li>
+            <li><strong>分布函数 F(x)：</strong>累积概率，<span class="math">F(x) = P(X ≤ x)</span>。</li>
+        </ul>
+        <div class="formula-box">
+            已知密度求分布：F(x) = ∫ f(t) dt （求积分）<br><br>
+            已知分布求密度：f(x) = F'(x) （求导数）<br><br>
+            算区间概率：P(a < X < b) = F(b) - F(a)
+        </div>
+        <div class="tip">
+            <strong>定参数必杀技：</strong>所有概率的总和（即密度曲线下的总面积）必须等于 1。令 <span class="math">∫ f(x) dx = 1</span>，即可解出未知参数。
+        </div>
+    </div>
+
+    <!-- 第二节：常见分布 -->
+    <div class="card">
+        <h2>2. 常考分布速记</h2>
+        <ul>
+            <li><strong>离散型：</strong>二项分布 <span class="math">B(n,p)</span>（n次独立试验成功的次数）；泊松分布 <span class="math">P(λ)</span>（稀有事件发生的次数）。</li>
+            <li><strong>连续型：</strong>均匀分布 <span class="math">U(a,b)</span>（区间内等可能）；指数分布 <span class="math">E(λ)</span>（寿命、等待时间）。</li>
+        </ul>
+    </div>
+
+    <!-- 第三节：正态分布 -->
+    <div class="card">
+        <h2>3. 正态分布（重中之重）</h2>
+        <p>若 <span class="math">X ~ N(μ, σ<sup>2</sup>)</span>，图形关于 <span class="math">x = μ</span> 对称。</p>
+        <div class="danger">
+            <strong>标准化公式（必背）：</strong><br>
+            任何普通正态分布，减去它的均值，再除以它的标准差，就能变成标准正态分布 <span class="math">N(0,1)</span>：
+            <div class="formula-box">
+                Z = (X - μ) / σ ~ N(0, 1)
+            </div>
+        </div>
+        <p><strong>查表规则：</strong>标准正态的分布函数记为 <span class="math">Φ(x)</span>。查表时只查非负数，遇到负数用对称性：<span class="math">Φ(-x) = 1 - Φ(x)</span>。</p>
+    </div>
+
+    <!-- 第四节：函数分布 -->
+    <div class="card">
+        <h2>4. 随机变量函数的分布</h2>
+        <p>已知 X 的分布，求 Y = g(X) 的分布。</p>
+        <p><strong>离散型：</strong>把 Y 的取值算出来，概率合并（相同值的概率相加）。</p>
+        <p><strong>连续型（分布函数法）：</strong></p>
+        <ol>
+            <li>先求 Y 的分布函数：<span class="math">F<sub>Y</sub>(y) = P(Y ≤ y) = P(g(X) ≤ y)</span>。</li>
+            <li>把不等式里面的 X 解出来，转化为 X 的积分。</li>
+            <li>最后对 y 求导，得到 Y 的密度函数 <span class="math">f<sub>Y</sub>(y)</span>。</li>
+        </ol>
+    </div>
+
+    <div class="card" style="background-color: #e8f8f5; border-left: 5px solid #1abc9c;">
+        <h2>💡 一句话通关口诀</h2>
+        <p><strong>密度积分变分布，分布求导变密度。</strong></p>
+        <p><strong>面积总和等于一，用来解出未知数。</strong></p>
+        <p><strong>正态分布不要慌，减均值再除标准差。</strong></p>
+        <p><strong>负数查表用对称，一减去正数就搞定。</strong></p>
+    </div>
+
+</body>
+</html>
