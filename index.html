@@ -552,104 +552,50 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
   </div>
   </div>
 
-  <!-- ================= 第六章（含实战例题） ================= -->
+  <!-- ================= 第六章（DeepSeek 更新版·含例题） ================= -->
   <div class="view" id="view-ch6">
   <div class="dsp">
     <h1>第六章 数理统计基本概念 · 核心复习与实战</h1>
 
     <div class="card">
-        <h2>📌 核心逻辑：统计推断的基础</h2>
-        <p>第六章是整个统计推断（七八章）的<strong>武器制造厂</strong>。我们通过样本去研究总体，核心工具就是“统计量”及其分布。</p>
+        <h2>📌 核心逻辑：统计推断的“武器制造厂”</h2>
+        <p>通过样本去研究总体。第六章定下了所有规矩：什么是统计量、样本方差怎么算、三大分布（卡方、t、F）是怎么造出来的，以及正态总体的抽样分布定理。</p>
     </div>
 
     <div class="card">
         <h2>1. 样本与统计量</h2>
-
-        <h3>① 简单随机样本</h3>
-        <p><strong>要求：</strong>具备<strong>代表性</strong>（同分布）和<strong>独立性</strong>（互不影响）。合起来就是：<strong>独立同分布</strong>。</p>
-
-        <h3>② 统计量</h3>
-        <div class="danger">
-            <strong>死规矩：</strong>统计量是样本的函数，<strong>绝对不能包含任何未知参数！</strong>（比如样本里带了未知的 μ 或 σ²，它就不是统计量）。
-        </div>
-
-        <h3>③ 最核心的两个统计量</h3>
         <ul>
-            <li><strong>样本均值：</strong><span class="math">X̄ = (X<sub>1</sub> + X<sub>2</sub> + ... + X<sub>n</sub>) / n</span></li>
-            <li><strong>样本方差：</strong><span class="math">S<sup>2</sup> = Σ(X<sub>i</sub> - X̄)<sup>2</sup> / (n - 1)</span></li>
+            <li><strong>简单随机样本：</strong>满足<strong>独立同分布</strong>（相互独立，且与总体同分布）。</li>
+            <li><strong>统计量：</strong>样本的函数，<strong>绝对不能包含任何未知参数！</strong>（比如含了未知的 μ 或 σ² 就不是统计量了）。</li>
+            <li><strong>样本方差：</strong><span class="math">S² = Σ(X<sub>i</sub> - X̄)² / (n - 1)</span>。分母是 <strong>n-1</strong>，为了保证它是总体方差的无偏估计。</li>
         </ul>
-        <div class="tip">
-            <strong>避坑：</strong>样本方差 <span class="math">S<sup>2</sup></span> 的分母是 <strong>n - 1</strong>，不是 n！除以 n-1 是为了保证它是总体方差的无偏估计。
-        </div>
-
-        <h3>④ 两个必背性质</h3>
-        <div class="formula-box">
-            E(X̄) = μ ，D(X̄) = σ² / n<br><br>
-            E(S²) = σ²（无偏），D(S²) = 2σ<sup>4</sup> / (n - 1)
-        </div>
     </div>
 
     <div class="card">
-        <h2>2. 三大抽样分布（必考识记）</h2>
-        <p>它们是怎么被“捏”出来的？全靠标准正态分布 <span class="math">N(0,1)</span>。</p>
+        <h2>2. 三大抽样分布（识记结构）</h2>
 
-        <h3>① 卡方分布 (χ²)</h3>
-        <p><strong>定义：</strong>n 个相互独立的标准正态分布的<strong>平方和</strong>。</p>
+        <h3>① 卡方分布 χ²</h3>
+        <p>n 个独立的标准正态分布的<strong>平方和</strong>。</p>
         <div class="formula-box">
             χ² = X<sub>1</sub><sup>2</sup> + X<sub>2</sub><sup>2</sup> + ... + X<sub>n</sub><sup>2</sup> ~ χ²(n)
         </div>
-        <p><em>特征：几个平方相加，自由度就是几。</em></p>
 
         <h3>② t 分布</h3>
-        <p><strong>定义：</strong>一个标准正态，除以“卡方除以自由度”的平方根。</p>
+        <p>一个标准正态，除以“卡方除以自由度”的平方根。</p>
         <div class="formula-box">
             T = X / √(Y/n) ~ t(n)
         </div>
-        <p><em>特征：分子是 N(0,1)，分母是 √(χ²(n)/n)。图形和标准正态极像，但尾巴略胖。</em></p>
 
         <h3>③ F 分布</h3>
-        <p><strong>定义：</strong>两个卡方分布各自除以自己的自由度后，相除。</p>
+        <p>两个卡方分布各自除以自己的自由度后，相除。</p>
         <div class="formula-box">
             F = (U/n<sub>1</sub>) / (V/n<sub>2</sub>) ~ F(n<sub>1</sub>, n<sub>2</sub>)
-        </div>
-        <p><em>特征：有两个自由度，分子叫第一自由度，分母叫第二自由度。</em></p>
-
-        <h3>④ 三个分布的数字特征与关系（易考填空）</h3>
-        <table>
-            <tr>
-                <th>分布</th>
-                <th>期望</th>
-                <th>方差</th>
-                <th>可加性 / 变形</th>
-            </tr>
-            <tr>
-                <td><strong>χ²(n)</strong></td>
-                <td>n</td>
-                <td><strong>2n</strong></td>
-                <td>独立的 χ²(n)+χ²(m) ~ χ²(n+m)</td>
-            </tr>
-            <tr>
-                <td><strong>t(n)</strong></td>
-                <td>0</td>
-                <td>n / (n−2)（n&gt;2）</td>
-                <td>T ~ t(n) ⇒ T² ~ F(1, n)</td>
-            </tr>
-            <tr>
-                <td><strong>F(n₁, n₂)</strong></td>
-                <td>n₂ / (n₂−2)（n₂&gt;2）</td>
-                <td>—</td>
-                <td>X ~ F(n₁,n₂) ⇒ 1/X ~ F(n₂,n₁)</td>
-            </tr>
-        </table>
-        <div class="tip">
-            <strong>省表技巧：</strong>n &gt; 45 时 t<sub>α</sub>(n) ≈ z<sub>α</sub>；卡方可近似 χ²<sub>α</sub>(n) ≈ ½(z<sub>α</sub> + √(2n−1))²。表里查不到时用这两条兜底。
         </div>
     </div>
 
     <div class="card">
-        <h2>3. 正态总体的抽样分布（七八章的根基）</h2>
+        <h2>3. 正态总体的抽样分布（必考核心）</h2>
         <p>假设总体 <span class="math">X ~ N(μ, σ<sup>2</sup>)</span>，样本容量为 n。</p>
-
         <table>
             <tr>
                 <th>考察对象</th>
@@ -676,75 +622,48 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
                 <td><strong>χ²(n - 1)</strong></td>
             </tr>
         </table>
-
         <div class="danger">
-            <strong>最重要的对比（Z 和 t 的区别）：</strong><br>
-            总体方差 σ² <strong>已知</strong>，分母用 σ，服从 <strong>N(0,1) (Z 检验)</strong>。<br>
-            总体方差 σ² <strong>未知</strong>，分母用 S，服从 <strong>t(n-1) (t 检验)</strong>。<br>
-            还有一条白送分：<strong>X̄ 与 S² 相互独立</strong>（正态总体才有，别的分布没有）。
+            <strong>死规矩：</strong>σ 已知用 Z (N(0,1))；σ 未知用 t (t(n-1))。
         </div>
     </div>
 
     <div class="card">
-        <h2>4. 分位数（临界值）</h2>
-        <p>假设整个分布面积为 1，给定一个小概率 α（如 0.05）。</p>
-        <ul>
-            <li><strong>上侧分位数：</strong>在分布右侧切一刀，使得<strong>右侧尾巴面积等于 α</strong>。记作 <span class="math">z<sub>α</sub></span>、<span class="math">t<sub>α</sub></span>、<span class="math">χ²<sub>α</sub></span>。</li>
-            <li><strong>常考数据：</strong><span class="math">z<sub>0.05</sub> = 1.645</span>（单侧），<span class="math">z<sub>0.025</sub> = 1.96</span>（双侧）。</li>
-            <li><strong>对称性：</strong><span class="math">z<sub>1-α</sub> = -z<sub>α</sub></span>，<span class="math">t<sub>1-α</sub>(n) = -t<sub>α</sub>(n)</span>。</li>
-            <li><strong>F 的倒数关系：</strong><span class="math">F<sub>1-α</sub>(n<sub>1</sub>, n<sub>2</sub>) = 1 / F<sub>α</sub>(n<sub>2</sub>, n<sub>1</sub>)</span>（下限靠这条查）。</li>
-        </ul>
-    </div>
+        <h2>4. 实战例题解析（满分答题模板）</h2>
 
-    <div class="card">
-        <h2>5. 实战例题解析（满分答题模板）</h2>
-
-        <h3>例 1：判断是不是统计量</h3>
-        <p><strong>题目：</strong>X ~ N(μ, σ²)，其中 <strong>μ 未知、σ² 已知</strong>，取容量 n=3 的样本 X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub>。判断下列哪些是统计量：① ΣX<sub>i</sub>/3 &nbsp;② (1/σ²)Σ(X<sub>i</sub>−X̄)² &nbsp;③ ΣX<sub>i</sub><sup>2</sup> &nbsp;④ Σ(X<sub>i</sub>−μ)² &nbsp;⑤ max{X<sub>i</sub>}</p>
-        <div class="step-box">
-            <strong>解：</strong>统计量只能由样本和已知常数构成，<strong>不能含未知参数</strong>。<br>
-            ① 只含样本 → 是。② σ 已知、X̄ 由样本算出 → 是。③ 是。⑤ 是。<br>
-            ④ 里面出现了<strong>未知的 μ</strong>，取值算不出来 → <strong>不是统计量</strong>。<br>
-            结论：①②③⑤ 是，④ 不是。
-        </div>
-
-        <h3>例 2：χ² 的系数与自由度</h3>
-        <p><strong>题目：</strong>X<sub>1</sub>,…,X<sub>6</sub> 独立同服从 N(0,1)，令 Y = (X<sub>1</sub>+X<sub>2</sub>+X<sub>3</sub>)² + (X<sub>4</sub>+X<sub>5</sub>+X<sub>6</sub>)²，求常数 C 使 CY ~ χ²(n)，并写出 n。</p>
+        <h3>例 1：基础概念公式默写</h3>
+        <p><strong>题目：</strong>设总体 X ~ b(1, p)，求样本的联合分布律、样本和的分布律，以及 E(X̄), D(X̄), E(S²)。</p>
         <div class="step-box">
             <strong>解：</strong><br>
-            1. 每组和：X<sub>1</sub>+X<sub>2</sub>+X<sub>3</sub> ~ N(0, 3)，标准化得 (X<sub>1</sub>+X<sub>2</sub>+X<sub>3</sub>)/√3 ~ N(0,1)。<br>
-            2. 平方后是标准正态的平方；两组独立，平方相加 → χ²(2)。<br>
-            3. 所以 <strong>C = 1/3，n = 2</strong>。<br>
-            口诀：<strong>和的方差是几，就除以几再平方。</strong>
+            (1) 联合分布律：P(X₁=x₁, ..., Xₙ=xₙ) = p<sup>Σxᵢ</sup>(1-p)<sup>n-Σxᵢ</sup><br>
+            (2) 样本和服从二项分布：P(ΣXᵢ = k) = C<sub>n</sub><sup>k</sup> p<sup>k</sup> (1-p)<sup>n-k</sup><br>
+            (3) 期望与方差：<br>
+            E(X̄) = p （等于总体期望）<br>
+            D(X̄) = p(1-p)/n （总体方差除以 n）<br>
+            E(S²) = p(1-p) （样本方差是总体方差的无偏估计）
         </div>
 
-        <h3>例 3：t 分布的凑系数</h3>
-        <p><strong>题目：</strong>X<sub>1</sub>,…,X<sub>5</sub> 独立同服从 N(0,1)，求 d 使 d(X<sub>1</sub>+X<sub>2</sub>) / √(X<sub>3</sub><sup>2</sup>+X<sub>4</sub><sup>2</sup>+X<sub>5</sub><sup>2</sup>) ~ t(n)，并写出 n。</p>
+        <h3>例 2：两独立样本均值差的分布</h3>
+        <p><strong>题目：</strong>总体 X ~ N(20, 3)，抽两独立样本 n₁=10, n₂=15。求两样本均值差绝对值大于 0.3 的概率。</p>
         <div class="step-box">
             <strong>解：</strong><br>
-            1. 分子：X<sub>1</sub>+X<sub>2</sub> ~ N(0,2)，标准化 (X<sub>1</sub>+X<sub>2</sub>)/√2 ~ N(0,1)。<br>
-            2. 分母的根号里：X<sub>3</sub><sup>2</sup>+X<sub>4</sub><sup>2</sup>+X<sub>5</sub><sup>2</sup> ~ χ²(3)，即 Y ~ χ²(3)。<br>
-            3. t 的定义要求分母是 √(Y/n) = √(Y/3) = √Y/√3。<br>
-            4. 对照原式，需乘 √(3/2)：<strong>d = √(3/2)，n = 3</strong>。
+            <strong>1. 定分布：</strong>因为总体是正态分布，所以均值差 X̄₁ - X̄₂ 也服从正态分布。<br>
+            <strong>2. 算参数：</strong><br>
+            期望 E(X̄₁ - X̄₂) = 20 - 20 = 0<br>
+            方差 D(X̄₁ - X̄₂) = 3/10 + 3/15 = 0.5<br>
+            所以 X̄₁ - X̄₂ ~ N(0, 0.5)。<br>
+            <strong>3. 标准化：</strong><br>
+            所求 P(|X̄₁ - X̄₂| > 0.3) = P( |Z| > 0.3/√0.5 ) = P(|Z| > 0.424)<br>
+            <strong>4. 查表：</strong><br>
+            = 2 × [1 - Φ(0.424)] ≈ 2 × (1 - 0.664) = <strong>0.672</strong>
         </div>
 
-        <h3>例 4：用抽样分布算概率（Z）</h3>
-        <p><strong>题目：</strong>X ~ N(10, 4)，抽容量 n = 25 的样本，求 P{|X̄ − 10| &lt; 0.8}。</p>
-        <div class="step-box">
-            <strong>解：</strong><br>
-            1. X̄ ~ N(10, σ²/n) = N(10, 4/25)，标准差 σ/√n = 2/5 = 0.4。<br>
-            2. 标准化：|X̄ − 10| &lt; 0.8 ⇔ |Z| &lt; 0.8/0.4 = 2。<br>
-            3. P{|Z| &lt; 2} = 2Φ(2) − 1 = 2×0.9772 − 1 = <strong>0.9544</strong>。<br>
-            注意：分母是 σ/√n，不是 σ。
-        </div>
-
-        <h3>例 5：F 分位数互化</h3>
-        <p><strong>题目：</strong>已知 F<sub>0.05</sub>(7, 3) = 8.89，求 F<sub>0.95</sub>(3, 7)。</p>
-        <div class="step-box">
-            <strong>解：</strong>用倒数关系 F<sub>1−α</sub>(n<sub>1</sub>, n<sub>2</sub>) = 1 / F<sub>α</sub>(n<sub>2</sub>, n<sub>1</sub>)。<br>
-            这里 n<sub>1</sub>=3, n<sub>2</sub>=7, α=0.05，所以<br>
-            F<sub>0.95</sub>(3,7) = 1 / F<sub>0.05</sub>(7,3) = 1/8.89 ≈ <strong>0.1125</strong>。<br>
-            注意：<strong>自由度要跟着一起换位置</strong>，别只取倒数不换自由度。
+        <h3>例 3：t 分布证明题（考场抢分策略）</h3>
+        <p><strong>题目：</strong>已知 X~N(μ, σ²)，样本均值 X̄，样本方差 S²，再抽一个 X<sub>n+1</sub>。证明统计量 √(n/(n+1)) · (X<sub>n+1</sub> - X̄)/S ~ t(n-1)。</p>
+        <div class="tip">
+            <strong>考场抢分攻略：</strong>如果遇到这种证明题不会做，别空着！直接把下面三句话写上去，能拿一半的步骤分：<br>
+            1. 因为 X<sub>n+1</sub> 与 X̄ 独立，所以 X<sub>n+1</sub> - X̄ ~ N(0, (n+1)/n · σ²)。<br>
+            2. 将其标准化得 Z = (X<sub>n+1</sub> - X̄) / [σ√((n+1)/n)] ~ N(0,1)。<br>
+            3. 又已知 (n-1)S²/σ² ~ χ²(n-1)，且两者独立。根据 t 分布定义拼凑化简即可。
         </div>
     </div>
 
@@ -754,7 +673,7 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
         <p><strong>方差分母 n-1，为了无偏记心里。</strong></p>
         <p><strong>平方和是卡方，正态除卡方变 t，两个卡方相除变 F。</strong></p>
         <p><strong>σ 已知用 Z 算，σ 未知换 S，t 分布减 1 自由度。</strong></p>
-        <p><strong>分位看尾巴，尾巴是 α，下标就是 α；F 求下限，倒过来查表自由度也翻。</strong></p>
+        <p><strong>均值相减求概率，期望相减方差加，标准正态来查表。</strong></p>
     </div>
   </div>
   </div>
