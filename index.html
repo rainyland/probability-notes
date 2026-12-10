@@ -24,7 +24,7 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
 }
 #view-ch5 .dsp h1{text-align:center;color:#2c3e50;border-bottom:3px solid #e67e22;padding-bottom:10px}
 #view-ch5 .dsp h2{color:#d35400;border-left:5px solid #e67e22;padding-left:10px;margin-top:30px;background-color:#fdf2e9}
-#view-ch5 .dsp h3{color:#2980b9}
+#view-ch5 .dsp h3{color:#2980b9;margin-top:25px}
 #view-ch5 .dsp .card{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 4px 6px rgba(0,0,0,0.05)}
 #view-ch5 .dsp .math{font-family:'Times New Roman',Times,serif;font-style:italic;font-size:1.15em;font-weight:bold;color:#c0392b}
 #view-ch5 .dsp .formula-box{background-color:#f1f5f8;padding:15px;border-radius:5px;font-size:1.2em;text-align:center;margin:15px 0;color:#c0392b;font-family:'Times New Roman',Times,serif;border-left:4px solid #e67e22}
@@ -34,6 +34,8 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
 #view-ch5 .dsp tr:nth-child(even){background-color:#f9f9f9}
 #view-ch5 .dsp .tip{background-color:#fcf8e3;border-left:5px solid #f0ad4e;padding:10px 15px;margin:15px 0;border-radius:4px}
 #view-ch5 .dsp .danger{background-color:#f2dede;border-left:5px solid #d9534f;padding:10px 15px;margin:15px 0;border-radius:4px}
+#view-ch5 .dsp .step-box{background-color:#e8f8f5;border:1px dashed #1abc9c;padding:15px;border-radius:5px;margin-top:10px}
+#view-ch5 .dsp li{margin:6px 0}
 #view-ch5 .dsp p{margin:12px 0}
 #view-ch5 .dsp ul,#view-ch5 .dsp ol{margin:12px 0;padding-left:1.6em}
 
@@ -472,77 +474,80 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
   </div>
   </div>
 
-  <!-- ================= 第五章（DeepSeek 原文） ================= -->
+  <!-- ================= 第五章（DeepSeek 更新版·含例题） ================= -->
   <div class="view" id="view-ch5">
   <div class="dsp">
-    <h1>第五章 大数定律与中心极限定理 · 核心复习提纲</h1>
+    <h1>第五章 大数定律与中心极限定理 · 核心复习与实战</h1>
 
     <div class="card">
         <h2>📌 核心逻辑：把“不规则”变成“正态”</h2>
-        <p>不管原来的总体分布多奇葩，只要样本量 <em>n</em> 足够大，它们的<strong>和</strong>或<strong>均值</strong>都会神奇地变成正态分布。这就是为什么正态分布在自然界无处不在的原因。</p>
+        <p>不管原来的总体分布多奇葩，只要样本量 <span class="math">n</span> 足够大，它们的<strong>和</strong>或<strong>均值</strong>都会神奇地变成正态分布。这就是为什么正态分布在自然界无处不在的原因。</p>
     </div>
 
     <div class="card">
         <h2>1. 两大核心定理（计算大题的基础）</h2>
 
         <h3>① 林德伯格-列维定理（独立同分布）</h3>
-        <p>假设 X₁, X₂, …, Xₙ 独立同分布，期望为 μ，方差为 σ²。当 n 很大时：</p>
+        <p>假设独立同分布，期望为 <span class="math">μ</span>，方差为 <span class="math">σ²</span>。当 n 很大时：</p>
         <ul>
-            <li><strong>总和：</strong><span class="math">ΣX<sub>i</sub></span> 近似服从 <span class="math">N(nμ, nσ<sup>2</sup>)</span>。</li>
-            <li><strong>均值：</strong><span class="math">X̄</span> 近似服从 <span class="math">N(μ, σ<sup>2</sup>/n)</span>。</li>
+            <li><strong>总和：</strong> 近似服从 <span class="math">N(nμ, nσ²)</span>。</li>
+            <li><strong>均值：</strong> 近似服从 <span class="math">N(μ, σ²/n)</span>。</li>
         </ul>
-        <p>标准化后，都服从标准正态 <span class="math">N(0,1)</span>：</p>
-        <div class="formula-box">
-            Z = (ΣX<sub>i</sub> - nμ) / (σ√n) &nbsp; 或 &nbsp; Z = (X̄ - μ) / (σ/√n)
-        </div>
 
         <h3>② 棣莫弗-拉普拉斯定理（二项分布的正态近似）</h3>
-        <p>如果 Yₙ ~ B(n, p)（做了 n 次试验，成功了 Yₙ 次），当 n 很大时：</p>
-        <div class="formula-box">
-            Y<sub>n</sub> 近似服从 N( np , np(1-p) )
-        </div>
-        <p>均值是 <span class="math">np</span>，方差是 <span class="math">npq</span>（其中 <span class="math">q=1-p</span>）。</p>
-    </div>
-
-    <div class="card">
-        <h2>2. 提分必杀技（避坑指南）</h2>
-
-        <h3>坑 ①：连续性修正（极易错！）</h3>
-        <p>二项分布是<strong>离散</strong>的（比如人数只能是 1, 2, 3 人），但正态分布是<strong>连续</strong>的。</p>
+        <p>如果 <span class="math">X ~ B(n, p)</span>，当 n 很大时，<span class="math">X</span> 近似服从 <span class="math">N(np, np(1-p))</span>。</p>
         <div class="danger">
-            <strong>当你要算“恰好等于 k 的概率”时，千万别直接用 k！</strong><br>
-            必须把 k 变成一个区间：<span class="math">[ k-0.5 , k+0.5 ]</span>。
+            <strong>致命易错点（必考）：</strong><br>
+            1. 二项分布的方差是 <span class="math">np(1-p)</span>，千万别忘了乘 <span class="math">(1-p)</span>！<br>
+            2. 标准化时，分母是<strong>标准差</strong>（方差的平方根），千万别忘了开根号！
         </div>
-        <p>所以算 <span class="math">P{X = k}</span> 时，实际上算的是：<br>
-        <span class="math">P{ k - 0.5 &lt; X &lt; k + 0.5 } = Φ((k+0.5 - np)/√npq) - Φ((k-0.5 - np)/√npq)</span></p>
-
-        <h3>坑 ②：反求样本量 n（压轴大题）</h3>
-        <p>题目通常会给你一个概率条件（比如“超载的概率必须小于 0.05”），让你反推“最多能装多少箱”。</p>
-        <ul>
-            <li>先写出总和的标准化式子。</li>
-            <li>令式子大于某个临界值（比如 1.645 或 1.96）。</li>
-            <li>解关于 n 的不等式，通常要两边平方，解一元二次不等式。</li>
-        </ul>
     </div>
 
     <div class="card">
-        <h2>3. 切比雪夫不等式（大数定律的前置）</h2>
-        <p>如果不让你用正态分布，而是考“大数定律”的概念，往往会用到这个不等式。它可以<strong>极其粗略地估计一个概率的下限</strong>。</p>
-        <div class="formula-box">
-            P{ |X - E(X)| &lt; ε } ≥ 1 - D(X) / ε<sup>2</sup>
+        <h2>2. 实战例题解析（满分答题模板）</h2>
+
+        <h3>例 1：二项分布近似（次品率问题）</h3>
+        <p><strong>题目：</strong>次品率 p=1/6，抽 n=300 件，求次品数在 40 到 60 之间的概率。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            设次品数为 X，则 X ~ B(300, 1/6)。<br>
+            期望 E(X) = 300 × (1/6) = 50；方差 D(X) = 300 × (1/6) × (5/6) = 125/3。<br>
+            由中心极限定理，X 近似服从 N(50, 125/3)。<br>
+            标准化：P(40 ≤ X ≤ 60) = P( (40-50)/√(125/3) ≤ Z ≤ (60-50)/√(125/3) )<br>
+            = P(-1.55 ≤ Z ≤ 1.55) = 2Φ(1.55) - 1 = 2 × 0.9394 - 1 = <strong>0.8788</strong>
         </div>
-        <p>翻译成人话：你想知道某个随机变量距离均值不到 ε 的概率有多大？直接用 <span class="math">1 - 方差/ε<sup>2</sup></span> 去估算，得到的结果一定比真实概率小（是个保底值）。</p>
-        <div class="tip">
-            <strong>结论速记：</strong>大数定律说明“频率稳定于概率”、“样本均值稳定于期望”。它不需要知道总体是什么分布，只要期望存在就行。
+
+        <h3>例 2：独立同分布近似（均匀分布误差问题）</h3>
+        <p><strong>题目：</strong>单次计算误差 X ~ U(-0.5, 0.5)，进行 100 次计算，求平均误差落在 [-√3/20, √3/20] 的概率。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            单个误差：E(X) = 0，D(X) = (0.5 - (-0.5))² / 12 = 1/12。<br>
+            平均误差 X̄：E(X̄) = 0，D(X̄) = (1/12)/100 = 1/1200。<br>
+            由中心极限定理，X̄ 近似服从 N(0, 1/1200)。<br>
+            标准化：P(-√3/20 ≤ X̄ ≤ √3/20) = P( (-√3/20)/√(1/1200) ≤ Z ≤ (√3/20)/√(1/1200) )<br>
+            = P(-3 ≤ Z ≤ 3) = 2Φ(3) - 1 = 2 × 0.9987 - 1 = <strong>0.9974</strong>
+        </div>
+
+        <h3>例 3：保险精算问题（不等式翻译）</h3>
+        <p><strong>题目：</strong>3000人投保，死亡概率0.001，保费1000元，赔付20万。求保险公司亏本的概率。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            设死亡人数为 X，X ~ B(3000, 0.001)。<br>
+            总收入 = 3000 × 1000 = 300万元。<br>
+            总赔付 = 20万 × X。亏本即总赔付 > 总收入，即 20万X > 300万，解得 X > 15。<br>
+            因为人数是整数，所以亏本等价于 X ≥ 16。<br>
+            E(X) = 3，D(X) = 2.997。<br>
+            由中心极限定理，X 近似服从 N(3, 2.997)。<br>
+            P(X ≥ 16) ≈ 1 - Φ((16-3)/√2.997) = 1 - Φ(7.51) ≈ 1 - 1 = <strong>0</strong>。
         </div>
     </div>
 
     <div class="card" style="background-color: #e8f8f5; border-left: 5px solid #1abc9c;">
         <h2>💡 一句话通关口诀</h2>
         <p><strong>不管原本啥分布，大量独立和变正。</strong></p>
-        <p><strong>期望乘 n，方差也乘 n，标准化后查 Phi 表。</strong></p>
-        <p><strong>二项分布要小心，等于 k 加减小零点五。</strong></p>
-        <p><strong>反求样本列方程，开方解不等式。</strong></p>
+        <p><strong>期望乘 n，方差也乘 n，均值方差除个 n。</strong></p>
+        <p><strong>二项分布要小心，方差别忘乘 (1-p)。</strong></p>
+        <p><strong>减期望，除标准（差），查表算出概率来。</strong></p>
     </div>
   </div>
   </div>
