@@ -122,6 +122,8 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
 #view-ch7 .dsp tr:nth-child(even){background-color:#f9f9f9}
 #view-ch6 .dsp .tip,#view-ch7 .dsp .tip{background-color:#fcf8e3;border-left:5px solid #f0ad4e;padding:10px 15px;margin:15px 0;border-radius:4px}
 #view-ch6 .dsp .danger,#view-ch7 .dsp .danger{background-color:#f2dede;border-left:5px solid #d9534f;padding:10px 15px;margin:15px 0;border-radius:4px}
+#view-ch6 .dsp .step-box{background-color:#e8f8f5;border:1px dashed #1abc9c;padding:15px;border-radius:5px;margin-top:10px}
+#view-ch6 .dsp li{margin:6px 0}
 #view-ch6 .dsp p,#view-ch7 .dsp p{margin:12px 0}
 #view-ch6 .dsp ul,#view-ch6 .dsp ol,#view-ch7 .dsp ul,#view-ch7 .dsp ol{margin:12px 0;padding-left:1.6em}
 #view-ch7 .dsp li{margin:6px 0}
@@ -545,10 +547,10 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
   </div>
   </div>
 
-  <!-- ================= 第六章（DeepSeek 原文） ================= -->
-  <div class="view on" id="view-ch6">
+  <!-- ================= 第六章（含实战例题） ================= -->
+  <div class="view" id="view-ch6">
   <div class="dsp">
-    <h1>第六章 数理统计基本概念 · 核心复习提纲</h1>
+    <h1>第六章 数理统计基本概念 · 核心复习与实战</h1>
 
     <div class="card">
         <h2>📌 核心逻辑：统计推断的基础</h2>
@@ -573,6 +575,12 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
         </ul>
         <div class="tip">
             <strong>避坑：</strong>样本方差 <span class="math">S<sup>2</sup></span> 的分母是 <strong>n - 1</strong>，不是 n！除以 n-1 是为了保证它是总体方差的无偏估计。
+        </div>
+
+        <h3>④ 两个必背性质</h3>
+        <div class="formula-box">
+            E(X̄) = μ ，D(X̄) = σ² / n<br><br>
+            E(S²) = σ²（无偏），D(S²) = 2σ<sup>4</sup> / (n - 1)
         </div>
     </div>
 
@@ -600,6 +608,37 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
             F = (U/n<sub>1</sub>) / (V/n<sub>2</sub>) ~ F(n<sub>1</sub>, n<sub>2</sub>)
         </div>
         <p><em>特征：有两个自由度，分子叫第一自由度，分母叫第二自由度。</em></p>
+
+        <h3>④ 三个分布的数字特征与关系（易考填空）</h3>
+        <table>
+            <tr>
+                <th>分布</th>
+                <th>期望</th>
+                <th>方差</th>
+                <th>可加性 / 变形</th>
+            </tr>
+            <tr>
+                <td><strong>χ²(n)</strong></td>
+                <td>n</td>
+                <td><strong>2n</strong></td>
+                <td>独立的 χ²(n)+χ²(m) ~ χ²(n+m)</td>
+            </tr>
+            <tr>
+                <td><strong>t(n)</strong></td>
+                <td>0</td>
+                <td>n / (n−2)（n&gt;2）</td>
+                <td>T ~ t(n) ⇒ T² ~ F(1, n)</td>
+            </tr>
+            <tr>
+                <td><strong>F(n₁, n₂)</strong></td>
+                <td>n₂ / (n₂−2)（n₂&gt;2）</td>
+                <td>—</td>
+                <td>X ~ F(n₁,n₂) ⇒ 1/X ~ F(n₂,n₁)</td>
+            </tr>
+        </table>
+        <div class="tip">
+            <strong>省表技巧：</strong>n &gt; 45 时 t<sub>α</sub>(n) ≈ z<sub>α</sub>；卡方可近似 χ²<sub>α</sub>(n) ≈ ½(z<sub>α</sub> + √(2n−1))²。表里查不到时用这两条兜底。
+        </div>
     </div>
 
     <div class="card">
@@ -636,7 +675,8 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
         <div class="danger">
             <strong>最重要的对比（Z 和 t 的区别）：</strong><br>
             总体方差 σ² <strong>已知</strong>，分母用 σ，服从 <strong>N(0,1) (Z 检验)</strong>。<br>
-            总体方差 σ² <strong>未知</strong>，分母用 S，服从 <strong>t(n-1) (t 检验)</strong>。
+            总体方差 σ² <strong>未知</strong>，分母用 S，服从 <strong>t(n-1) (t 检验)</strong>。<br>
+            还有一条白送分：<strong>X̄ 与 S² 相互独立</strong>（正态总体才有，别的分布没有）。
         </div>
     </div>
 
@@ -646,7 +686,61 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
         <ul>
             <li><strong>上侧分位数：</strong>在分布右侧切一刀，使得<strong>右侧尾巴面积等于 α</strong>。记作 <span class="math">z<sub>α</sub></span>、<span class="math">t<sub>α</sub></span>、<span class="math">χ²<sub>α</sub></span>。</li>
             <li><strong>常考数据：</strong><span class="math">z<sub>0.05</sub> = 1.645</span>（单侧），<span class="math">z<sub>0.025</sub> = 1.96</span>（双侧）。</li>
+            <li><strong>对称性：</strong><span class="math">z<sub>1-α</sub> = -z<sub>α</sub></span>，<span class="math">t<sub>1-α</sub>(n) = -t<sub>α</sub>(n)</span>。</li>
+            <li><strong>F 的倒数关系：</strong><span class="math">F<sub>1-α</sub>(n<sub>1</sub>, n<sub>2</sub>) = 1 / F<sub>α</sub>(n<sub>2</sub>, n<sub>1</sub>)</span>（下限靠这条查）。</li>
         </ul>
+    </div>
+
+    <div class="card">
+        <h2>5. 实战例题解析（满分答题模板）</h2>
+
+        <h3>例 1：判断是不是统计量</h3>
+        <p><strong>题目：</strong>X ~ N(μ, σ²)，其中 <strong>μ 未知、σ² 已知</strong>，取容量 n=3 的样本 X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub>。判断下列哪些是统计量：① ΣX<sub>i</sub>/3 &nbsp;② (1/σ²)Σ(X<sub>i</sub>−X̄)² &nbsp;③ ΣX<sub>i</sub><sup>2</sup> &nbsp;④ Σ(X<sub>i</sub>−μ)² &nbsp;⑤ max{X<sub>i</sub>}</p>
+        <div class="step-box">
+            <strong>解：</strong>统计量只能由样本和已知常数构成，<strong>不能含未知参数</strong>。<br>
+            ① 只含样本 → 是。② σ 已知、X̄ 由样本算出 → 是。③ 是。⑤ 是。<br>
+            ④ 里面出现了<strong>未知的 μ</strong>，取值算不出来 → <strong>不是统计量</strong>。<br>
+            结论：①②③⑤ 是，④ 不是。
+        </div>
+
+        <h3>例 2：χ² 的系数与自由度</h3>
+        <p><strong>题目：</strong>X<sub>1</sub>,…,X<sub>6</sub> 独立同服从 N(0,1)，令 Y = (X<sub>1</sub>+X<sub>2</sub>+X<sub>3</sub>)² + (X<sub>4</sub>+X<sub>5</sub>+X<sub>6</sub>)²，求常数 C 使 CY ~ χ²(n)，并写出 n。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            1. 每组和：X<sub>1</sub>+X<sub>2</sub>+X<sub>3</sub> ~ N(0, 3)，标准化得 (X<sub>1</sub>+X<sub>2</sub>+X<sub>3</sub>)/√3 ~ N(0,1)。<br>
+            2. 平方后是标准正态的平方；两组独立，平方相加 → χ²(2)。<br>
+            3. 所以 <strong>C = 1/3，n = 2</strong>。<br>
+            口诀：<strong>和的方差是几，就除以几再平方。</strong>
+        </div>
+
+        <h3>例 3：t 分布的凑系数</h3>
+        <p><strong>题目：</strong>X<sub>1</sub>,…,X<sub>5</sub> 独立同服从 N(0,1)，求 d 使 d(X<sub>1</sub>+X<sub>2</sub>) / √(X<sub>3</sub><sup>2</sup>+X<sub>4</sub><sup>2</sup>+X<sub>5</sub><sup>2</sup>) ~ t(n)，并写出 n。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            1. 分子：X<sub>1</sub>+X<sub>2</sub> ~ N(0,2)，标准化 (X<sub>1</sub>+X<sub>2</sub>)/√2 ~ N(0,1)。<br>
+            2. 分母的根号里：X<sub>3</sub><sup>2</sup>+X<sub>4</sub><sup>2</sup>+X<sub>5</sub><sup>2</sup> ~ χ²(3)，即 Y ~ χ²(3)。<br>
+            3. t 的定义要求分母是 √(Y/n) = √(Y/3) = √Y/√3。<br>
+            4. 对照原式，需乘 √(3/2)：<strong>d = √(3/2)，n = 3</strong>。
+        </div>
+
+        <h3>例 4：用抽样分布算概率（Z）</h3>
+        <p><strong>题目：</strong>X ~ N(10, 4)，抽容量 n = 25 的样本，求 P{|X̄ − 10| &lt; 0.8}。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            1. X̄ ~ N(10, σ²/n) = N(10, 4/25)，标准差 σ/√n = 2/5 = 0.4。<br>
+            2. 标准化：|X̄ − 10| &lt; 0.8 ⇔ |Z| &lt; 0.8/0.4 = 2。<br>
+            3. P{|Z| &lt; 2} = 2Φ(2) − 1 = 2×0.9772 − 1 = <strong>0.9544</strong>。<br>
+            注意：分母是 σ/√n，不是 σ。
+        </div>
+
+        <h3>例 5：F 分位数互化</h3>
+        <p><strong>题目：</strong>已知 F<sub>0.05</sub>(7, 3) = 8.89，求 F<sub>0.95</sub>(3, 7)。</p>
+        <div class="step-box">
+            <strong>解：</strong>用倒数关系 F<sub>1−α</sub>(n<sub>1</sub>, n<sub>2</sub>) = 1 / F<sub>α</sub>(n<sub>2</sub>, n<sub>1</sub>)。<br>
+            这里 n<sub>1</sub>=3, n<sub>2</sub>=7, α=0.05，所以<br>
+            F<sub>0.95</sub>(3,7) = 1 / F<sub>0.05</sub>(7,3) = 1/8.89 ≈ <strong>0.1125</strong>。<br>
+            注意：<strong>自由度要跟着一起换位置</strong>，别只取倒数不换自由度。
+        </div>
     </div>
 
     <div class="card" style="background-color: #e8f8f5; border-left: 5px solid #1abc9c;">
@@ -655,7 +749,7 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
         <p><strong>方差分母 n-1，为了无偏记心里。</strong></p>
         <p><strong>平方和是卡方，正态除卡方变 t，两个卡方相除变 F。</strong></p>
         <p><strong>σ 已知用 Z 算，σ 未知换 S，t 分布减 1 自由度。</strong></p>
-        <p><strong>分位看尾巴，尾巴是 α，下标就是 α。</strong></p>
+        <p><strong>分位看尾巴，尾巴是 α，下标就是 α；F 求下限，倒过来查表自由度也翻。</strong></p>
     </div>
   </div>
   </div>
