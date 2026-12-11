@@ -86,7 +86,7 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
 /* 第一章：红黑一套 */
 #view-ch1 .dsp h1{text-align:center;color:#2c3e50;border-bottom:3px solid #c0392b;padding-bottom:10px}
 #view-ch1 .dsp h2{color:#c0392b;border-left:5px solid #c0392b;padding-left:10px;margin-top:30px;background-color:#f9ebea}
-#view-ch1 .dsp h3{color:#d35400}
+#view-ch1 .dsp h3{color:#d35400;margin-top:25px}
 #view-ch1 .dsp .card{background:#fff;border-radius:8px;padding:20px;margin-bottom:20px;box-shadow:0 4px 6px rgba(0,0,0,0.05)}
 #view-ch1 .dsp .math{font-family:'Times New Roman',Times,serif;font-style:italic;font-size:1.15em;font-weight:bold;color:#2980b9}
 #view-ch1 .dsp .formula-box{background-color:#f1f5f8;padding:15px;border-radius:5px;font-size:1.2em;text-align:center;margin:15px 0;color:#c0392b;font-family:'Times New Roman',Times,serif;border-left:4px solid #c0392b}
@@ -96,6 +96,7 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
 #view-ch1 .dsp tr:nth-child(even){background-color:#f9f9f9}
 #view-ch1 .dsp .tip{background-color:#fcf8e3;border-left:5px solid #f0ad4e;padding:10px 15px;margin:15px 0;border-radius:4px}
 #view-ch1 .dsp .danger{background-color:#f2dede;border-left:5px solid #d9534f;padding:10px 15px;margin:15px 0;border-radius:4px}
+#view-ch1 .dsp .step-box{background-color:#e8f8f5;border:1px dashed #1abc9c;padding:15px;border-radius:5px;margin-top:10px;font-size:0.95em}
 #view-ch1 .dsp p{margin:12px 0}
 #view-ch1 .dsp ul,#view-ch1 .dsp ol{margin:12px 0;padding-left:1.6em}
 #view-ch1 .dsp li{margin:6px 0}
@@ -169,10 +170,10 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
     <a data-view="ch8">第八章 假设检验</a>
   </nav>
 
-  <!-- ================= 第一章（DeepSeek 原文） ================= -->
+  <!-- ================= 第一章（DeepSeek 更新版·含例题） ================= -->
   <div class="view" id="view-ch1">
   <div class="dsp">
-    <h1>第一章 概率论的基本概念 · 核心复习提纲</h1>
+    <h1>第一章 概率论的基本概念 · 核心复习与实战</h1>
 
     <div class="card">
         <h2>📌 核心逻辑：概率论的“语法”基础</h2>
@@ -204,44 +205,70 @@ body{margin:0;background:#f3f5f7;color:var(--ink);font-family:-apple-system,Blin
             P(A ∪ B) = P(A) + P(B) - P(AB)
         </div>
 
-        <h3>② 条件概率</h3>
-        <p>已知 A 发生的前提下，B 发生的概率。</p>
+        <h3>② 减法公式（求差集）</h3>
         <div class="formula-box">
-            P(B|A) = P(AB) / P(A)
+            P(A - B) = P(A) - P(AB)
         </div>
 
-        <h3>③ 乘法公式</h3>
-        <p>算“同时发生”的概率。</p>
+        <h3>③ 乘法公式（算同时发生）</h3>
         <div class="formula-box">
             P(AB) = P(A) · P(B|A)
         </div>
-        <p><em>无放回摸球最爱考这个。</em></p>
 
-        <h3>④ 全概率公式与贝叶斯公式</h3>
-        <p><strong>全概率（由因求果）：</strong>“分类讨论”加起来。</p>
-        <div class="formula-box">
-            P(A) = Σ P(B<sub>i</sub>) · P(A|B<sub>i</sub>)
-        </div>
-        <p><strong>贝叶斯（由果溯因）：</strong>已知结果发生了，反推是由哪个原因引起的。</p>
-        <div class="formula-box">
-            P(B<sub>k</sub>|A) = [ P(B<sub>k</sub>) · P(A|B<sub>k</sub>) ] / P(A)
-        </div>
-        <div class="tip">
-            <strong>做题口诀：</strong>贝叶斯公式中，<strong>分子是特定的一条分支，分母是刚才全概率算出来的总和。</strong>
-        </div>
+        <h3>④ 全概率与贝叶斯公式</h3>
+        <p><strong>全概率（分类讨论求总）：</strong> <span class="math">P(A) = Σ P(B<sub>i</sub>) · P(A|B<sub>i</sub>)</span></p>
+        <p><strong>贝叶斯（已知结果反推原因）：</strong> <span class="math">P(B<sub>k</sub>|A) = [ P(B<sub>k</sub>) · P(A|B<sub>k</sub>) ] / P(A)</span></p>
     </div>
 
     <div class="card">
         <h2>3. 事件的独立性</h2>
-        <p>A 的发生对 B 毫无影响，就叫独立。</p>
-        <div class="formula-box">
-            判断标准：P(AB) = P(A) · P(B)
-        </div>
+        <p>判断标准：<strong>P(AB) = P(A) · P(B)</strong>。</p>
         <div class="danger">
             <strong>【必考陷阱：独立 vs 互斥】</strong><br>
-            - <strong>独立</strong>是说没影响，说明它们<strong>可以</strong>同时发生。<br>
-            - <strong>互斥</strong>是说有我没你，它们<strong>不能</strong>同时发生。<br>
-            - 如果 P(A)>0 且 P(B)>0，那么“独立”和“互斥”<strong>绝对不可能同时成立</strong>！
+            如果 P(A)&gt;0 且 P(B)&gt;0，那么“独立”和“互斥”绝对不可能同时成立！独立是互不影响（能同时发生），互斥是水火不容（不能同时发生）。
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>4. 实战例题解析（满分答题模板）</h2>
+
+        <h3>例 1：事件表示法（文字翻译）</h3>
+        <p><strong>题目：</strong>生产 4 个零件，A<sub>i</sub> 表示第 i 个是正品。求：(1)没有次品；(2)至少有一个次品；(3)恰好有三个次品。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            (1) 全是正品：A<sub>1</sub>A<sub>2</sub>A<sub>3</sub>A<sub>4</sub><br>
+            (2) 至少一个次品（全正品的对立）：<span style="text-decoration: overline;">A<sub>1</sub>A<sub>2</sub>A<sub>3</sub>A<sub>4</sub></span><br>
+            (3) 恰好一个正品（三个次品）：A<sub>1</sub><span style="text-decoration: overline;">A<sub>2</sub></span><span style="text-decoration: overline;">A<sub>3</sub></span><span style="text-decoration: overline;">A<sub>4</sub></span> + <span style="text-decoration: overline;">A<sub>1</sub></span>A<sub>2</sub><span style="text-decoration: overline;">A<sub>3</sub></span><span style="text-decoration: overline;">A<sub>4</sub></span> + <span style="text-decoration: overline;">A<sub>1</sub></span><span style="text-decoration: overline;">A<sub>2</sub></span>A<sub>3</sub><span style="text-decoration: overline;">A<sub>4</sub></span> + <span style="text-decoration: overline;">A<sub>1</sub></span><span style="text-decoration: overline;">A<sub>2</sub></span><span style="text-decoration: overline;">A<sub>3</sub></span>A<sub>4</sub>
+        </div>
+
+        <h3>例 2：互斥与独立求参数</h3>
+        <p><strong>题目：</strong>已知 P(A)=a, P(B)=0.3, P(Ā ∪ B)=0.7。(1)若 A,B 互斥，求 a；(2)若 A,B 独立，求 a。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            先转化条件：P(Ā ∪ B) = 1 - P(A<span style="text-decoration: overline;">B</span>) = 0.7，得 P(A<span style="text-decoration: overline;">B</span>) = 0.3。<br>
+            因为 P(A) = P(A<span style="text-decoration: overline;">B</span>) + P(AB)，所以 a = 0.3 + P(AB)。<br>
+            (1) 互斥时 P(AB)=0，故 <strong>a = 0.3</strong>。<br>
+            (2) 独立时 P(AB) = P(A)P(B) = 0.3a，故 a = 0.3 + 0.3a，解得 <strong>a = 3/7</strong>。
+        </div>
+
+        <h3>例 3：全概率与贝叶斯（通信信道）</h3>
+        <p><strong>题目：</strong>发 X、Y 比例 2:1。X 错收为 Y 概率 0.02；Y 错收为 X 概率 0.01。求收到 X 时，原发也是 X 的概率。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            设 A=发X, B=发Y, C=收X。已知 P(A)=2/3, P(B)=1/3。<br>
+            P(C|A) = 1-0.02 = 0.98；P(C|B) = 0.01。<br>
+            (1) 全概率求 P(C) = (2/3 × 0.98) + (1/3 × 0.01) = 1.97/3。<br>
+            (2) 贝叶斯求 P(A|C) = [ (2/3 × 0.98) ] / (1.97/3) = <strong>196/197</strong>。
+        </div>
+
+        <h3>例 4：独立重复试验（三次射击）</h3>
+        <p><strong>题目：</strong>三次独立射击，命中率 0.4, 0.5, 0.7。求 (1) 恰好一次命中；(2) 至少一次命中。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            (1) 恰好一次（分三种情况）：<br>
+            (0.4×0.5×0.3) + (0.6×0.5×0.3) + (0.6×0.5×0.7) = 0.06 + 0.09 + 0.21 = <strong>0.36</strong><br>
+            (2) 至少一次（用对立事件，1减去全不中）：<br>
+            1 - (0.6×0.5×0.3) = 1 - 0.09 = <strong>0.91</strong>
         </div>
     </div>
 
