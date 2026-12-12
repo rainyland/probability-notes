@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>第四章 随机变量的数字特征 - 核心复习提纲</title>
+    <title>第四章 随机变量的数字特征 - 核心复习与实战</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -29,6 +29,7 @@
         }
         h3 {
             color: #d35400;
+            margin-top: 25px;
         }
         .card {
             background: #fff;
@@ -87,11 +88,19 @@
             margin: 15px 0;
             border-radius: 4px;
         }
+        .step-box {
+            background-color: #e8f8f5;
+            border: 1px dashed #1abc9c;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
     </style>
 </head>
 <body>
 
-    <h1>第四章 随机变量的数字特征 · 核心复习提纲</h1>
+    <h1>第四章 随机变量的数字特征 · 核心复习与实战</h1>
 
     <div class="card">
         <h2>📌 核心逻辑：用数字概括随机变量</h2>
@@ -121,8 +130,8 @@
         <div class="danger">
             <strong>方差性质（极易错）：</strong><br>
             1. <span class="math">D(C) = 0</span>。<br>
-            2. <span class="math">D(CX) = C<sup>2</sup> · D(X)</span> （<strong>常数提出来要平方！不是乘 C！</strong>）<br>
-            3. 若 X、Y 独立：<span class="math">D(X ± Y) = D(X) + D(Y)</span> （<strong>独立时，不管加减，方差都相加！</strong>）
+            2. <span class="math">D(CX) = C<sup>2</sup> · D(X)</span> （<strong>常数提出来要平方！</strong>）<br>
+            3. 若 X、Y 独立：<span class="math">D(X ± Y) = D(X) + D(Y)</span> （独立时，加减方差都相加）。
         </div>
         <p><strong>常用分布方差：</strong>二项分布 <span class="math">D = np(1-p)</span>；泊松分布 <span class="math">D = λ</span>；均匀分布 <span class="math">D = (b-a)<sup>2</sup>/12</span>；指数分布 <span class="math">D = 1/λ<sup>2</sup></span>；正态分布 <span class="math">D = σ<sup>2</sup></span>。</p>
     </div>
@@ -130,24 +139,64 @@
     <!-- 第三节：协方差与相关系数 -->
     <div class="card">
         <h2>3. 协方差与相关系数（双变量联动）</h2>
-        
         <h3>① 协方差 Cov(X,Y)</h3>
-        <p>衡量两个变量同向或反向变化。</p>
         <div class="formula-box">
             Cov(X,Y) = E(XY) - E(X)E(Y)
         </div>
         <p><strong>万能公式：</strong><span class="math">D(X ± Y) = D(X) + D(Y) ± 2Cov(X,Y)</span></p>
 
         <h3>② 相关系数 ρ</h3>
-        <p>除去量纲影响的协方差。公式：<span class="math">ρ = Cov(X,Y) / √(DX·DY)</span>。</p>
-        <p>范围永远是 <span class="math">[-1, 1]</span>。</p>
-
+        <p>公式：<span class="math">ρ = Cov(X,Y) / √(DX·DY)</span>。范围永远是 <span class="math">[-1, 1]</span>。</p>
         <div class="danger">
             <strong>【生死攸关的结论】独立与不相关：</strong><br>
-            - <strong>独立 ⇒ 不相关（ρ=0，且 Cov=0）</strong>。<br>
-            - <strong>不相关（ρ=0） ⇏ 独立</strong>（可能存在非线性关系，比如圆弧分布）。<br>
-            - <strong>特例：</strong>只有二维正态分布，才有 <strong>独立 ⇔ 不相关</strong>。<br>
-            - <strong>重要推论：</strong>只要 <span class="math">Cov(X,Y) = 0</span>，那么 <span class="math">D(X±Y) = D(X) + D(Y)</span> 就<strong>必然成立</strong>（不需要独立）。
+            - <strong>独立 ⇒ 不相关（ρ=0）</strong>。<br>
+            - <strong>不相关（ρ=0） ⇏ 独立</strong>。<br>
+            - <strong>特例：</strong>二维正态分布，才有 <strong>独立 ⇔ 不相关</strong>。
+        </div>
+    </div>
+
+    <!-- 第四节：实战大题模板 -->
+    <div class="card">
+        <h2>4. 实战例题解析（满分答题模板）</h2>
+
+        <h3>例 1：指数分布求期望</h3>
+        <p><strong>题目：</strong>X₁, X₂ 独立，密度为 2e⁻²ˣ 和 4e⁻⁴ˣ (x>0)。求 E(X₁+X₂), E(2X₁-3X₂²), E(X₁X₂)。</p>
+        <div class="step-box">
+            <strong>解：</strong>由密度知 X₁~E(2), X₂~E(4)。<br>
+            E(X₁)=1/2, E(X₂)=1/4, D(X₂)=1/16。从而 E(X₂²) = D(X₂)+[E(X₂)]² = 1/8。<br>
+            (1) E(X₁+X₂) = 1/2 + 1/4 = <strong>3/4</strong>。<br>
+            (2) E(2X₁-3X₂²) = 2(1/2) - 3(1/8) = <strong>5/8</strong>。<br>
+            (3) 因独立，E(X₁X₂) = E(X₁)E(X₂) = <strong>1/8</strong>。
+        </div>
+
+        <h3>例 2：多变量方差展开</h3>
+        <p><strong>题目：</strong>X,Y,Z 满足期望为 1,1,-1，方差均为 1。ρ_XY=0，ρ_XZ=-ρ_YZ=1/2。求 E(X+Y+Z), D(X+Y+Z)。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            E(X+Y+Z) = 1 + 1 - 1 = <strong>1</strong>。<br>
+            先求协方差：Cov(X,Y)=0，Cov(X,Z)=1/2，Cov(Y,Z)=-1/2。<br>
+            代入方差公式：<br>
+            D(X+Y+Z) = D(X)+D(Y)+D(Z) + 2Cov(X,Y) + 2Cov(X,Z) + 2Cov(Y,Z)<br>
+            = 1+1+1 + 0 + 1 - 1 = <strong>3</strong>。
+        </div>
+
+        <h3>例 3：不相关 ≠ 独立（经典反例）</h3>
+        <p><strong>题目：</strong>证明 X, Y 不相关，但不独立。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            算得 E(X)=0, E(Y)=0, E(XY)=0，故 Cov(X,Y)=0，<strong>不相关</strong>。<br>
+            但找反例：P(X=0, Y=0) = 0。而 P(X=0)P(Y=0) = 0.25×0.25 = 0.0625。<br>
+            两者不等，故 <strong>不独立</strong>。
+        </div>
+
+        <h3>例 4：均匀分布求相关系数（多重积分）</h3>
+        <p><strong>题目：</strong>X,Y 在三角形 G(x>0, y>0, x+y<2) 上服从均匀分布，求 ρ_XY。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            密度为 1/2。算得 E(X)=E(Y)=2/3，E(X²)=E(Y²)=2/3，D(X)=D(Y)=2/9。<br>
+            二重积分算得 E(XY) = 1/3。<br>
+            Cov(X,Y) = 1/3 - (2/3)² = -1/9。<br>
+            ρ = (-1/9) / √[(2/9)(2/9)] = <strong>-1/2</strong>。
         </div>
     </div>
 
