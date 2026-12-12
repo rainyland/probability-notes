@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>第三章 随机向量 - 核心复习提纲</title>
+    <title>第三章 随机向量 - 核心复习与实战</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -29,6 +29,7 @@
         }
         h3 {
             color: #d35400;
+            margin-top: 25px;
         }
         .card {
             background: #fff;
@@ -87,11 +88,19 @@
             margin: 15px 0;
             border-radius: 4px;
         }
+        .step-box {
+            background-color: #e8f8f5;
+            border: 1px dashed #1abc9c;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
     </style>
 </head>
 <body>
 
-    <h1>第三章 随机向量 · 核心复习提纲</h1>
+    <h1>第三章 随机向量 · 核心复习与实战</h1>
 
     <div class="card">
         <h2>📌 核心逻辑：从一维升级到二维</h2>
@@ -161,12 +170,64 @@
         </div>
     </div>
 
+    <!-- 第五节：实战例题 -->
+    <div class="card">
+        <h2>5. 实战例题解析（满分答题模板）</h2>
+
+        <h3>例 1：连续型联合分布与二重积分</h3>
+        <p><strong>题目：</strong>已知 f(x,y) = k(6-x-y)，0&lt;x&lt;2, 2&lt;y&lt;4。求 (1) k；(2) P(X&lt;1, Y&lt;3)；(3) P(X&lt;1.5)；(4) P(X+Y≤4)。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            (1) 归一性：∫(2~4)dy ∫(0~2)k(6-x-y)dx = 1。算得 8k = 1，<strong>k = 1/8</strong>。<br>
+            (2) 积分定限：∫(2~3)dy ∫(0~1)(1/8)(6-x-y)dx = <strong>3/8</strong>。<br>
+            (3) 求 X 的边缘：∫(2~4)(1/8)(6-x-y)dy，对 x 积分得 P(X&lt;1.5) = <strong>27/32</strong>。<br>
+            (4) 画图定限：X+Y≤4 即 Y≤4-X。积分为 ∫(0~2)dx ∫(2~4-x)(1/8)(6-x-y)dy = <strong>2/3</strong>。
+        </div>
+
+        <h3>例 2：离散型条件概率与表格运算</h3>
+        <p><strong>题目：</strong>已知联合分布表。(1) 求 P(X=2|Y=2)；(2) 求 max(X,Y) 的分布律。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            (1) 条件概率：分子是交集（查表得 0.05），分母是 Y=2 的边缘（把 Y=2 那一列加起来得 0.16）。P = 0.05 / 0.16 = <strong>5/16</strong>。<br>
+            (2) 最大值分布：把表格中所有满足 max(x,y)=k 的格子概率相加。例如 max=1 就是 (0,1)、(1,0)、(1,1) 三个格子的概率和。
+        </div>
+
+        <h3>例 3：条件密度与复杂概率</h3>
+        <p><strong>题目：</strong>f(x,y) = e^(-y) (0&lt;x&lt;y)。求边缘、条件密度及 P(X&gt;2 | Y&lt;4)。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            边缘 f_Y(y) = ∫(0~y)e^(-y)dx = y·e^(-y)。<br>
+            条件密度 f(x|y) = f(x,y)/f_Y(y) = 1/y (0&lt;x&lt;y)。<br>
+            条件概率：P(X&gt;2 | Y&lt;4) = P(X&gt;2, Y&lt;4) / P(Y&lt;4)。分别算两个二重积分再相除即可。
+        </div>
+
+        <h3>例 4：独立性与一元二次方程</h3>
+        <p><strong>题目：</strong>X~U(0,1), Y~E(1/2)，独立。方程 a² + 2Xa + Y = 0 有实根的概率。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            因为独立，f(x,y) = f_X(x)f_Y(y) = (1/2)e^(-y/2)。<br>
+            有实根条件：判别式 ≥ 0，即 4X² - 4Y ≥ 0，得 Y ≤ X²。<br>
+            概率 P = ∫(0~1)dx ∫(0~x²)(1/2)e^(-y/2)dy = 1 - ∫(0~1)e^(-x²/2)dx。*(这步需结合标准正态分布积分)*
+        </div>
+
+        <h3>例 5：Z = X + Y 的分布（和的分布）</h3>
+        <p><strong>题目：</strong>X~U(0,1), Y的密度为 2y (0&lt;y&lt;1)，独立。求 Z = X+Y 的密度。</p>
+        <div class="step-box">
+            <strong>解：</strong><br>
+            联合密度 f(x,y) = 2y (0&lt;x&lt;1, 0&lt;y&lt;1)。<br>
+            因为 0≤X,Y≤1，所以 Z 的取值范围是 0~2，必须分段积分：<br>
+            当 0 ≤ z &lt; 1 时：积分区域是左下角三角形，f_Z(z) = ∫(0~z)2y dy...求导后得 z²。<br>
+            当 1 ≤ z &lt; 2 时：积分区域是正方形扣掉右上角，f_Z(z) = ...求导后得 1-(z-1)²。
+        </div>
+    </div>
+
     <div class="card" style="background-color: #e8f8f5; border-left: 5px solid #1abc9c;">
         <h2>💡 一句话通关口诀</h2>
         <p><strong>联合归一求未知，边缘求和又积分。</strong></p>
         <p><strong>条件概率分母底，联合除以边缘去。</strong></p>
         <p><strong>独立只需看乘积，联合等于边缘乘。</strong></p>
-        <p><strong>二维正态是特例，不相关就等于独立。</strong></p>
+        <p><strong>连续积分先画图，定好上下限再积。</strong></p>
+        <p><strong>求和分布分两段，二重积分再求导。</strong></p>
     </div>
 
 </body>
